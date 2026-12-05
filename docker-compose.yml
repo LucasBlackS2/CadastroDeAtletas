@@ -1,0 +1,32 @@
+# Para rodar tudo no seu computador com um comando:
+#   docker compose up --build
+# Depois abra http://localhost:8080
+
+services:
+  banco:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: aerb
+      POSTGRES_USER: aerb
+      POSTGRES_PASSWORD: aerb
+    ports:
+      - "5432:5432"
+    volumes:
+      - dados-aerb:/var/lib/postgresql/data
+
+  site:
+    build: .
+    depends_on:
+      - banco
+    ports:
+      - "8080:8080"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: jdbc:postgresql://banco:5432/aerb
+      DATABASE_USER: aerb
+      DATABASE_PASSWORD: aerb
+
+volumes:
+  dados-aerb:
