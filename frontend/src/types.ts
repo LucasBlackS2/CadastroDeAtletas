@@ -34,6 +34,7 @@ export interface Atleta {
   medalhas: number;
   situacao: 'ATIVO' | 'SUSPENSO';
   mensalidade: 'EM_DIA' | 'ATRASADA';
+  ultimoMesPago?: string | null;
 }
 
 export type TipoPunicao = 'ADVERTENCIA' | 'SUSPENSAO' | 'MULTA';

@@ -32,11 +32,14 @@ public class PagamentoService {
     private final AtletaRepository atletas;
     private final ConfiguracaoRepository configs;
     private final PagBankClient pagbank;
+    private final MensalidadeService mensalidade;
     private final String urlPublica;
 
     public PagamentoService(PagamentoRepository pagamentos, AtletaRepository atletas,
                             ConfiguracaoRepository configs, PagBankClient pagbank,
+                            MensalidadeService mensalidade,
                             @Value("${app.url-publica}") String urlPublica) {
+        this.mensalidade = mensalidade;
         this.pagamentos = pagamentos;
         this.atletas = atletas;
         this.configs = configs;
@@ -127,7 +130,7 @@ public class PagamentoService {
         Atleta a = atletas.findById(atletaId).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         p.setAtleta(a);
         if (p.getStatus() == Pagamento.Status.PAGO) {
-            a.setMensalidade(Atleta.StatusMensalidade.EM_DIA);
+            mensalidade.registrarPagamento(a, p.getMesReferencia());
         }
         return p;
     }
@@ -144,7 +147,7 @@ public class PagamentoService {
             p.setAtleta(encontrarAtleta(p.getNomeAtleta()));
         }
         if (p.getAtleta() != null) {
-            p.getAtleta().setMensalidade(Atleta.StatusMensalidade.EM_DIA);
+            mensalidade.registrarPagamento(p.getAtleta(), p.getMesReferencia());
             atletas.save(p.getAtleta());
         }
     }

@@ -57,6 +57,11 @@ export default function MensalidadePainel() {
             <input id="m-dia" type="number" min={1} max={31} value={cfg.diaVencimento ?? ''} onChange={(e) => setCfg({ ...cfg, diaVencimento: e.target.value ? Number(e.target.value) : null })} />
           </div>
         </div>
+        <div className="aviso aviso-ouro pequeno">
+          <strong>Atraso automático:</strong> depois do dia do vencimento, quem não pagou o mês passa sozinho para
+          <strong> Atrasada</strong>. Quando o Pix cai, o atleta volta para <strong>Em dia</strong>. Na tabela de atletas, a
+          coluna “Pago até” mostra o último mês pago.
+        </div>
         <Mensagem erro={erro} ok={ok} />
         <button className="btn" style={{ alignSelf: 'flex-start' }}>Salvar valor</button>
       </form>

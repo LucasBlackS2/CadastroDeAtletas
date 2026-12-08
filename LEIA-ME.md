@@ -22,7 +22,7 @@ Na hora de publicar, o front-end vai junto dentro do Spring Boot. Então o site 
 | Resumo | Números do clube e os 4 gráficos |
 | Atletas | Cadastro completo (foto, pais, horário, saúde, atestado, federação, escola, uniforme, autorização de imagem), tabela com filtros e gráficos que seguem os filtros |
 | Punições e suspensões | Advertência, multa e suspensão. Quem é suspenso fica "Suspenso" até ser liberado |
-| Mensalidade | Valor e vencimento, lista dos Pix recebidos, confirmação na mão como plano B |
+| Mensalidade | Valor e vencimento, lista dos Pix recebidos, confirmação na mão como plano B. Depois do vencimento, quem não pagou o mês fica "Atrasada" sozinho |
 | Viagens e autorizações | Inscrição dos atletas, assinatura dos pais + da diretoria (só presidente ou vice) e termo para imprimir |
 | Publicar no site | Notícias, agenda, resultados e álbuns de fotos |
 | Diretoria | Membros com cargo (presidente, vice, tesoureiro, secretário, advogado) e troca de senha |

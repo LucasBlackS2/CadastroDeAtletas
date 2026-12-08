@@ -7,6 +7,7 @@ import br.org.aerb.repo.AtletaRepository;
 import br.org.aerb.repo.PagamentoRepository;
 import br.org.aerb.repo.PunicaoRepository;
 import br.org.aerb.repo.ViagemAtletaRepository;
+import br.org.aerb.servico.MensalidadeService;
 import org.springframework.beans.BeanUtils;
 import org.springframework.http.HttpStatus;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,17 +29,22 @@ public class AtletaController {
     private final PunicaoRepository punicoes;
     private final ViagemAtletaRepository viagemAtletas;
     private final PagamentoRepository pagamentos;
+    private final MensalidadeService mensalidade;
 
     public AtletaController(AtletaRepository atletas, PunicaoRepository punicoes,
-                            ViagemAtletaRepository viagemAtletas, PagamentoRepository pagamentos) {
+                            ViagemAtletaRepository viagemAtletas, PagamentoRepository pagamentos,
+                            MensalidadeService mensalidade) {
         this.atletas = atletas;
         this.punicoes = punicoes;
         this.viagemAtletas = viagemAtletas;
         this.pagamentos = pagamentos;
+        this.mensalidade = mensalidade;
     }
 
     @GetMapping("/atletas")
     public List<Atleta> listar() {
+        // Garante que os atrasos estão em dia mesmo se o servidor ficou dormindo
+        mensalidade.atualizarTodos();
         return atletas.findAllByOrderByNomeAsc();
     }
 
@@ -51,6 +57,7 @@ public class AtletaController {
     public Atleta criar(@RequestBody Atleta a) {
         validar(a);
         a.setId(null);
+        mensalidade.prepararNovo(a);
         return atletas.save(a);
     }
 
@@ -58,15 +65,15 @@ public class AtletaController {
     public Atleta atualizar(@PathVariable Long id, @RequestBody Atleta dados) {
         validar(dados);
         Atleta a = achar(id);
-        BeanUtils.copyProperties(dados, a, "id");
+        BeanUtils.copyProperties(dados, a, "id", "ultimoMesPago", "mensalidade");
+        mensalidade.recalcular(a);
         return atletas.save(a);
     }
 
     @PostMapping("/atletas/{id}/mensalidade")
     public Atleta alternarMensalidade(@PathVariable Long id) {
         Atleta a = achar(id);
-        a.setMensalidade(a.getMensalidade() == Atleta.StatusMensalidade.EM_DIA
-                ? Atleta.StatusMensalidade.ATRASADA : Atleta.StatusMensalidade.EM_DIA);
+        mensalidade.alternar(a);
         return atletas.save(a);
     }
 

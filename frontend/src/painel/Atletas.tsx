@@ -2,7 +2,7 @@ import { FormEvent, useMemo, useState } from 'react';
 import { api, enviarFoto } from '../api';
 import { FotoPrivada, Grafico, Mensagem, useDados } from '../componentes';
 import type { Atleta, Configuracao, Punicao } from '../types';
-import { CATEGORIAS, idade, listaHorarios, MODALIDADES, UNIFORMES } from '../util';
+import { CATEGORIAS, idade, listaHorarios, mesAno, MODALIDADES, UNIFORMES } from '../util';
 import { montarGraficos } from './graficos';
 
 const VAZIO: Atleta = {
@@ -171,7 +171,7 @@ export default function Atletas() {
         <div className="tabela-caixa">
           <table>
             <thead>
-              <tr><th>Foto</th><th>Atleta</th><th>Idade</th><th>Horário</th><th>Categoria</th><th>Modalidade</th><th>Campeonatos</th><th>Partidas</th><th>Vitórias</th><th>Derrotas</th><th>Medalhas</th><th>Situação</th><th>Mensalidade</th></tr>
+              <tr><th>Foto</th><th>Atleta</th><th>Idade</th><th>Horário</th><th>Categoria</th><th>Modalidade</th><th>Campeonatos</th><th>Partidas</th><th>Vitórias</th><th>Derrotas</th><th>Medalhas</th><th>Situação</th><th>Mensalidade</th><th>Pago até</th></tr>
             </thead>
             <tbody>
               {filtrados.map((a) => (
@@ -193,6 +193,7 @@ export default function Atletas() {
                       {a.mensalidade === 'ATRASADA' ? 'Atrasada' : 'Em dia'}
                     </button>
                   </td>
+                  <td>{mesAno(a.ultimoMesPago)}</td>
                 </tr>
               ))}
             </tbody>

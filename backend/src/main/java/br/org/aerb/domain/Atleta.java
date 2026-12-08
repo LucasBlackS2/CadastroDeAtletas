@@ -55,6 +55,10 @@ public class Atleta {
     @Enumerated(EnumType.STRING)
     private StatusMensalidade mensalidade = StatusMensalidade.EM_DIA;
 
+    /** Último mês com mensalidade paga, no formato "2026-12". */
+    @Column(length = 7)
+    private String ultimoMesPago;
+
     public int getDerrotas() {
         return Math.max(0, partidas - vitorias);
     }

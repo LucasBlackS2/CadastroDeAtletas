@@ -84,3 +84,10 @@ export function idade(nascimento?: string | null): number | null {
   if (h.getMonth() < n.getMonth() || (h.getMonth() === n.getMonth() && h.getDate() < n.getDate())) i--;
   return i;
 }
+
+/** "2026-12" → "12/2026" */
+export function mesAno(valor?: string | null): string {
+  if (!valor) return '—';
+  const [a, m] = valor.split('-');
+  return `${m}/${a}`;
+}
